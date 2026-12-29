@@ -1918,3 +1918,32 @@ html {
     scroll-padding-top: 16px;
   }
 }
+
+/* German compound words must not force a mobile grid wider than its viewport. */
+@media (max-width: 720px) {
+  main,
+  .site-footer {
+    overflow-wrap: anywhere;
+  }
+
+  main section,
+  main section > *,
+  .site-footer > *,
+  .project-card,
+  .board article {
+    min-width: 0;
+  }
+
+  .hero h1,
+  .hero-summary,
+  .signal-list span,
+  .profile-strip span,
+  .method-list p,
+  .timeline p {
+    overflow-wrap: anywhere;
+  }
+
+  .project-proof-panel a {
+    white-space: normal;
+  }
+}

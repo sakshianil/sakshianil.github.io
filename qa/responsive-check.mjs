@@ -65,7 +65,7 @@ try {
     await call('Page.navigate',{url:origin+'/?lang=en'}); await loaded;
     await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
     const sizes=()=>evaluate(`JSON.stringify({vp:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth,lang:document.documentElement.lang})`).then(JSON.parse);
-    const checkSize=async lang=>{const s=await sizes();console.log(width,lang,JSON.stringify(s));assert.equal(s.vp,width);assert(s.doc<=width&&s.body<=width,'horizontal overflow '+JSON.stringify(s));assert.equal(s.lang,lang);};
+    const checkSize=async lang=>{const s=await sizes();console.log(width,lang,JSON.stringify(s));assert.equal(s.vp,width);if(s.doc>width||s.body>width) console.log('Overflow boxes',await evaluate(`JSON.stringify([...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),r:e.getBoundingClientRect().right,w:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>e.r>innerWidth+1&&e.w>0).sort((a,b)=>b.r-a.r).slice(0,20))`));assert(s.doc<=width&&s.body<=width,'horizontal overflow '+JSON.stringify(s));assert.equal(s.lang,lang);};
     await checkSize('en');
     await evaluate("document.querySelector(\"nav a[href='#inquiry']\").click()");
     await evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
@@ -95,5 +95,5 @@ try {
 } finally {
   ws?.close(); chrome.kill(); server.close();
   await new Promise(r=>{if(chrome.exitCode!==null||chrome.signalCode!==null)r();else chrome.once('exit',r);});
-  await rm(profile,{recursive:true,force:true});
+  await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200}).catch(e=>console.warn('Temporary browser profile cleanup:',e.code));
 }
