@@ -1866,3 +1866,84 @@ p {
     overflow-wrap: break-word;
   }
 }
+
+/* Keep the spam trap in the submitted form, but out of layout and navigation. */
+.inquiry-form input[name="_honey"] {
+  position: absolute;
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+.project-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.project-evidence a,
+.project-archive a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.project-evidence a:focus-visible,
+.project-archive a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.project-archive {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+}
+
+/* German compound words must not force a mobile grid wider than its viewport. */
+@media (max-width: 720px) {
+  main,
+  .site-footer {
+    overflow-wrap: anywhere;
+  }
+
+  main section,
+  main section > *,
+  .site-footer > *,
+  .project-card,
+  .board article {
+    min-width: 0;
+  }
+
+  .hero h1,
+  .hero-summary,
+  .signal-list span,
+  .profile-strip span,
+  .method-list p,
+  .timeline p {
+    overflow-wrap: anywhere;
+  }
+
+  .project-proof-panel a {
+    white-space: normal;
+  }
+}
