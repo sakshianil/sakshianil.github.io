@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore Dr. Sakshi Bharti’s science, AI and business projects in a miniature interactive world.">
+<title>Sakshi's World · Interactive Portfolio</title>
+<link rel="canonical" href="https://sakshianil.github.io/world/">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<header class="world-header">
+  <a class="wordmark" href="../index.html">Dr. Sakshi Bharti<span>Portfolio / Explore</span></a>
+  <div class="top-actions">
+    <a class="read-link" href="../index.html" data-en="Read portfolio" data-de="Portfolio lesen">Read portfolio</a>
+    <div class="locale" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></div>
+  </div>
+</header>
+<main class="world-main" aria-labelledby="world-title">
+  <section class="world-intro" id="intro">
+    <p class="eyebrow" data-en="An interactive portfolio" data-de="Ein interaktives Portfolio">An interactive portfolio</p>
+    <h1 id="world-title" data-en="Science. AI. Business." data-de="Wissenschaft. KI. Wirtschaft.">Science. AI. Business.</h1>
+    <p class="intro-text" data-en="Discover how I turn complex information into practical systems. Drive through five places, or choose one directly." data-de="Entdecken Sie, wie ich komplexe Daten in nützliche Systeme verwandle. Fahren Sie durch fünf Orte oder wählen Sie einen direkt aus.">Discover how I turn complex information into practical systems. Drive through five places, or choose one directly.</p>
+    <div class="progress-label"><span data-en="Explored" data-de="Entdeckt">Explored</span><strong id="progress-count">0 / 5</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Places explored" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div>
+    <nav id="destinations" aria-label="Explore destinations"></nav>
+    <p class="tip" data-en="Drive with W A S D or arrow keys. On mobile, use the on-screen arrows. Select any location to jump there." data-de="Fahren Sie mit W A S D oder den Pfeiltasten. Nutzen Sie mobil die Steuerung oder wählen Sie direkt einen Ort.">Drive with W A S D or arrow keys. On mobile, use the on-screen arrows. Select any location to jump there.</p>
+  </section>
+  <section id="stage" class="stage" aria-label="Interactive miniature world">
+    <div class="scene-label"><span class="live-dot"></span><span id="renderer-label" data-en="Explore the campus" data-de="Campus erkunden">Explore the campus</span></div>
+    <canvas id="world-canvas" tabindex="0" aria-label="Interactive driving map. Use the arrow keys to navigate, or choose a destination."></canvas>
+    <div id="map-markers" class="map-markers" aria-label="Map destinations"></div>
+    <span class="map-progress" id="map-progress" aria-label="Places explored">0 / 5</span><div class="map-inset"><span class="north">N</span><span data-en="DISCOVER YOUR PATH" data-de="ENTDECKEN SIE IHREN WEG">DISCOVER YOUR PATH</span></div>
+    <div class="dpad" role="group" aria-label="Driving controls">
+      <button class="drive-up" data-key="forward" aria-label="Drive forward">↑</button>
+      <button class="drive-left" data-key="left" aria-label="Turn left">←</button>
+      <button class="drive-down" data-key="reverse" aria-label="Reverse">↓</button>
+      <button class="drive-right" data-key="right" aria-label="Turn right">→</button>
+    </div>
+    <div class="stage-controls">
+      <button id="reset" data-en="Reset car" data-de="Auto zurücksetzen">Reset car</button>
+      <button id="nearby" disabled data-en="Explore nearby" data-de="Ort erkunden">Explore nearby</button>
+    </div>
+    <div id="status" class="status" aria-live="polite"></div>
+  </section>
+  <aside class="location-panel" id="location" hidden role="dialog" aria-modal="false" aria-labelledby="location-title">
+    <button id="close-location" aria-label="Close location" class="close-location">×</button>
+    <div class="location-icon" id="location-icon"></div>
+    <p id="location-category" class="eyebrow"></p>
+    <h2 id="location-title"></h2>
+    <p id="location-description"></p>
+    <div id="location-evidence"></div>
+    <div id="location-links"></div>
+    <button id="continue-drive" class="button" data-en="Continue exploring" data-de="Weiter erkunden">Continue exploring</button>
+  </aside>
+</main>
+<footer class="world-footer">
+  <span data-en="An original, fictional interactive campus for Dr. Sakshi Bharti." data-de="Ein eigenständiger, fiktiver interaktiver Campus für Dr. Sakshi Bharti.">An original, fictional interactive campus for Dr. Sakshi Bharti.</span>
+  <a href="../index.html" data-en="Accessible text portfolio" data-de="Barrierearmes Textportfolio">Accessible text portfolio</a>
+  <span>Interaction inspiration: <a href="https://bruno-simon.com/" target="_blank" rel="noopener noreferrer">Bruno Simon</a> · <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noopener noreferrer">Folio 2025 (MIT)</a> · <a href="vendor/THREE-LICENSE.txt">Three.js license</a></span>
+</footer>
+<noscript><p>This experience uses JavaScript. <a href="../index.html">Read the complete portfolio instead.</a></p></noscript>
+<script type="module" src="world.js"></script>
+</body></html>
