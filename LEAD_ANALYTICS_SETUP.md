@@ -10,7 +10,7 @@ The portfolio is ready for lead-intent tracking through `data-lead-event` attrib
 
 2. **Lead capture**
    - Calendly embedded in the meeting section
-   - GDPR consent inquiry form (FormSubmit → `sbbinfo90@gmail.com`) in `#inquiry`
+   - GDPR consent inquiry form in `#inquiry` retains its existing FormSubmit delivery route until the professional mailbox's form activation is verified. Public direct contact uses `drsakshi-bharti@gmx.de`.
    - Privacy notice in footer (EN/DE)
 
 3. **Event tracking**

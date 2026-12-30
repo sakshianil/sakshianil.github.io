@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Professional contact
+- Updated the public direct email and both CVs (English and German, including their source files) to the verified professional GMX address.
+- Retained the existing inquiry form delivery route pending activation of a new recipient.
+
 ## 2026-12-29 — Approved editorial portfolio and interactive world
 - Original editorial design inspired by the information hierarchy of Brittany Chiang, restraint of Rauno Freiberg, portrait-led design of Dennis Snellenberg and interactive proof of Bruno Simon. No external portfolio assets or code copied.
 - Six expandable case studies with 13 evidence/source links, topical filters and a real deterministic local AI workflow evaluator; 36 synthetic fixtures and 288 feature assertions reproduced, no live provider calls.
