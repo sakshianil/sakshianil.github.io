@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-30 — Professional contact
+- Versioned all bilingual CV download links to bypass stale browser PDF caches.
 - Updated the public direct email and both CVs (English and German, including their source files) to the verified professional GMX address.
 - Retained the existing inquiry form delivery route pending activation of a new recipient.
 
